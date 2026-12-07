@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Terms at a Glance</title>
+<style>
+:root {
+  --bg: #12161C; --panel: #1A2029; --panel-border: #2A323D;
+  --text: #E7EAEE; --text-muted: #9AA5B1;
+  --gold: #C9A227; --gold-soft: #8A6D1E;
+  --pass: #4CAF7D; --caution: #E0A952; --finding: #E0625A;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; background: transparent; color: var(--text); font-family: var(--sans); line-height:1.5; }
+.wrap { max-width: 980px; margin: 0 auto; background: var(--bg); padding: 24px 20px 28px; border-radius: 8px; }
+h1 { font-size: 22px; margin: 0 0 8px; font-weight:700; letter-spacing:-0.01em; }
+.intro { color: var(--text-muted); font-size: 14.5px; max-width: 700px; margin-bottom: 20px; }
+.hint { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; text-align:center; }
+.node-btn {
+  font-family: var(--sans); cursor: pointer; text-align: center;
+  background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px;
+  color: var(--text); transition: border-color 0.2s ease, background 0.2s ease;
+}
+.node-btn:hover { border-color: var(--gold-soft); }
+.node-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-color: var(--gold); }
+.node-btn.active { border-color: var(--gold); background: rgba(201,162,39,0.1); }
+.node-label { font-weight:700; font-size: 14.5px; margin-bottom: 3px; }
+.node-hint { font-size: 12px; color: var(--text-muted); }
+.detail-panel {
+  margin-top: 18px; padding: 18px 20px; border-radius: 8px;
+  background: rgba(201,162,39,0.06); border: 1px solid var(--gold-soft);
+  min-height: 90px;
+}
+.detail-title { font-weight: 700; font-size: 15px; color: var(--gold); margin-bottom: 8px; }
+.detail-text { font-size: 14px; color: var(--text); }
+.example-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--panel-border); font-size: 13.5px; color: var(--text-muted); }
+.example-label { color: var(--gold); font-weight: 700; }
+.example-block code { background: rgba(201,162,39,0.1); color: var(--text); border-radius: 4px; padding: 1px 5px; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 12.5px; }
+.detail-placeholder { color: var(--text-muted); font-size: 14px; font-style: italic; }
+
+
+.glossary-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 8px; }
+@media (max-width: 700px) { .glossary-grid { grid-template-columns: 1fr; } }
+.glossary-grid .node-btn { padding: 16px 18px; text-align:left; }
+.acronym-callout.node-btn { text-align:left; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Key Terms at a Glance</h1>
+  <p class="intro">The core vocabulary for this course — keep this nearby as you move through the rest of the modules.</p>
+  
+<div class="glossary-grid">
+  <button class="node-btn" id="btn-image" onclick="selectNode('image')" aria-pressed="false"><div class="node-label">Image</div><div class="node-hint">The packaged template.</div></button>
+  <button class="node-btn" id="btn-container" onclick="selectNode('container')" aria-pressed="false"><div class="node-label">Container</div><div class="node-hint">A running instance.</div></button>
+  <button class="node-btn" id="btn-registry" onclick="selectNode('registry')" aria-pressed="false"><div class="node-label">Registry</div><div class="node-hint">Where images live.</div></button>
+  <button class="node-btn" id="btn-layer" onclick="selectNode('layer')" aria-pressed="false"><div class="node-label">Layer</div><div class="node-hint">One piece of an image.</div></button>
+  <button class="node-btn" id="btn-base" onclick="selectNode('base')" aria-pressed="false"><div class="node-label">Base Image</div><div class="node-hint">The starting layer.</div></button>
+  <button class="node-btn" id="btn-orch" onclick="selectNode('orch')" aria-pressed="false"><div class="node-label">Orchestration</div><div class="node-hint">Managing many at scale.</div></button>
+  <button class="node-btn" id="btn-immut" onclick="selectNode('immut')" aria-pressed="false"><div class="node-label">Immutability</div><div class="node-hint">Never modified in place.</div></button>
+  <button class="node-btn" id="btn-runtime" onclick="selectNode('runtime')" aria-pressed="false"><div class="node-label">Container Runtime</div><div class="node-hint">What actually runs the image.</div></button>
+  <button class="node-btn" id="btn-containerd" onclick="selectNode('containerd')" aria-pressed="false"><div class="node-label">containerd</div><div class="node-hint">A specific runtime.</div></button>
+  <button class="node-btn" id="btn-crio" onclick="selectNode('crio')" aria-pressed="false"><div class="node-label">Acronym Watch: CRI-O</div><div class="node-hint">Covered in full later.</div></button>
+</div>
+
+  <p class="hint">Click any box to learn more.</p>
+  <div class="detail-panel" id="detailPanel" aria-live="polite" aria-atomic="true">
+    <div class="detail-placeholder">Click a component above to see a fuller explanation.</div>
+  </div>
+</div>
+<script>
+const details = {"image": {"title": "Image", "text": "An image is the packaged, read-only template a container is built from. It bundles an application together with everything it needs to run \u2014 a runtime, system libraries, configuration \u2014 so it behaves the same way regardless of where it's deployed. Images are built once and then run many times, which is a large part of why containers made deployment more predictable than it used to be.", "example": "<code>nginx:1.27</code> is an image \u2014 pull it on a laptop, in CI, or in production, and it behaves identically every time."}, "container": {"title": "Container", "text": "A container is a running instance of an image \u2014 the same relationship a running program has to the file it was launched from. Multiple containers can be started from the same image at the same time, each isolated from the others, which is exactly what makes scaling an application up or down as simple as starting or stopping more containers.", "example": "Running <code>docker run nginx:1.27</code> three times on the same host starts three separate containers, each from the same image, each isolated from the others."}, "registry": {"title": "Registry", "text": "A registry is where images are stored and distributed from \u2014 a library that container engines pull images from before running them, and that build pipelines push newly built images to. Registries come in a few different flavors (public, private cloud-hosted, self-hosted), each with a different access control model, which later modules cover individually.", "example": "Docker Hub, Amazon ECR, and a self-hosted Harbor instance are all registries \u2014 same basic job, three very different access models, covered individually later in this course."}, "layer": {"title": "Layer", "text": "An image is built from a stack of layers, each one typically representing a single instruction in the build process \u2014 installing a package, copying in application code, setting a configuration value. Layers are cached and reused across images where possible, which is why rebuilding an image after a small code change is usually much faster than building it from scratch.", "example": "A Dockerfile with four instructions \u2014 <code>FROM</code>, <code>RUN apt-get install</code>, <code>COPY</code>, <code>CMD</code> \u2014 typically produces four stacked layers, one per instruction."}, "base": {"title": "Base Image", "text": "The base image is the starting layer everything else in an image builds on top of \u2014 often a minimal operating system or language runtime. The choice of base image has real security implications: a bloated or outdated base image carries forward every vulnerability it contains into every image built on top of it.", "example": "<code>python:3.12-slim</code> is a common base image \u2014 a minimal Python runtime that an application's own code and dependencies then get layered on top of."}, "orch": {"title": "Orchestration", "text": "Orchestration is the practice of managing many containers at scale \u2014 deciding where they run, restarting them if they fail, scaling their numbers up or down with demand, and coordinating how they reach each other over a network. Kubernetes is the dominant orchestration platform in use today; it's covered in full in the companion Kubernetes Fundamentals course.", "example": "Kubernetes noticing a container crashed, then automatically starting a replacement without anyone manually intervening, is orchestration in action."}, "immut": {"title": "Immutability", "text": "Immutability means an image is never modified after it's built \u2014 any change requires building an entirely new image and deploying that instead. This is a meaningful security property: it means production configuration can't drift silently over time through ad hoc changes, since the only way to change what's running is through the same reviewed build process every other change goes through.", "example": "Instead of logging into a running container to patch a library by hand, the fix goes into the Dockerfile, a new image gets built and tagged, and the old container is replaced with one from the new image."}, "runtime": {"title": "Container Runtime", "text": "The container runtime is the software actually responsible for pulling an image, unpacking it, and executing it as an isolated process. Docker, containerd, and CRI-O are three different runtimes \u2014 three different implementations of this same job. Kubernetes talks to whichever one is installed through a standard interface called the CRI (Container Runtime Interface), which is where CRI-O gets its name.", "example": "Docker, containerd, and CRI-O are three different container runtimes \u2014 three different pieces of software that can all do the job of pulling, unpacking, and executing an image."}, "containerd": {"title": "containerd", "text": "containerd is one specific container runtime \u2014 originally part of Docker's own internals, now an independent, CNCF-graduated project maintained on its own. It's the runtime most managed cloud Kubernetes services (EKS, AKS, GKE) install by default. Covered in full in a later module.", "example": "A container running on an EKS, AKS, or GKE node today is almost certainly running on containerd underneath, even if no one on the team ever installed it directly."}, "crio": {"title": "Acronym Watch: CRI-O", "text": "CRI-O stands for Container Runtime Interface, with the O standing for Open Container Initiative. It's a container runtime built specifically to implement Kubernetes's CRI standard, and nothing else \u2014 covered in full later in the course.", "example": "A Red Hat OpenShift cluster is the single most common place to actually encounter CRI-O in practice."}};
+function selectNode(key) {
+  document.querySelectorAll('.node-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+  document.getElementById('btn-' + key).classList.add('active'); document.getElementById('btn-' + key).setAttribute('aria-pressed', 'true');
+  const panel = document.getElementById('detailPanel');
+  const d = details[key];
+  var exampleHtml = d.example ? '<div class="example-block"><span class="example-label">Example: </span>' + d.example + '</div>' : '';
+  panel.innerHTML = '<div class="detail-title">' + d.title + '</div><div class="detail-text">' + d.text + '</div>' + exampleHtml;
+}
+</script>
+</body>
+</html>
